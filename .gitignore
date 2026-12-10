@@ -1,0 +1,141 @@
+
+# ============================================================
+# PRIVATE PROJECT — NEVER PUBLISH
+# ============================================================
+
+# Keep the entire Horizon Launcher source code private
+/horizon_launcher/
+
+# Signing keys and credentials
+*.jks
+*.keystore
+key.properties
+secrets.properties
+*.pem
+*.p12
+*.pfx
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# FLUTTER / DART
+# ============================================================
+
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/pubspec_overrides.yaml
+
+# Flutter generated files
+**/generated_plugin_registrant.dart
+
+# Dart tooling
+**/.pub-cache/
+**/coverage/
+**/*.g.dart.tmp
+
+# ============================================================
+# ANDROID / GRADLE
+# ============================================================
+
+**/.gradle/
+**/.kotlin/
+**/local.properties
+**/captures/
+**/output-metadata.json
+**/mapping.txt
+
+# Android Studio
+**/.idea/
+**/*.iml
+
+# Build outputs
+**/app/release/
+**/app/debug/
+**/app/profile/
+
+# ============================================================
+# IOS / MACOS
+# ============================================================
+
+**/Pods/
+**/.symlinks/
+**/DerivedData/
+**/Flutter/ephemeral/
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+
+# Xcode
+**/*.xcuserstate
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/*.moved-aside
+**/*.hmap
+**/*.ipa
+**/*.dSYM.zip
+**/*.dSYM
+
+# ============================================================
+# WINDOWS / LINUX
+# ============================================================
+
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/compile_commands.json
+**/Makefile
+
+# ============================================================
+# PYTHON (THEME STUDIO TOOLS)
+# ============================================================
+
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/.Python
+**/venv/
+**/.venv/
+**/env/
+**/ENV/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Python packaging
+**/dist/
+**/build/
+**/*.egg-info/
+
+# ============================================================
+# EDITORS / IDE
+# ============================================================
+
+**/.vscode/
+**/.fleet/
+**/*.swp
+**/*.swo
+**/*~
+
+# ============================================================
+# OS GENERATED FILES
+# ============================================================
+
+.DS_Store
+**/.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ============================================================
+# LOGS / TEMPORARY FILES
+# ============================================================
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
