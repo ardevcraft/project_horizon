@@ -1,181 +1,278 @@
 # Horizon Theme Studio
 
-Design, edit and export `.hztheme` packs for **HorizonLauncher**, on macOS, Windows, Linux and Android.
+<p align="center">
+  <img src="assets/launcher.png" alt="Horizon Theme Studio banner" width="100%" />
+</p>
 
-- **Icons:** assign artwork to apps by package name. Drop a folder of images and they're matched to apps by file name. You can also import a standard Android icon pack APK (Nova/ADW/Apex `appfilter.xml`), or generate icons from a shape, gradient and glyph.
-- **App lists:** a built-in catalog of ~230 popular and system apps, the apps installed on the device (Android), keys from any opened theme, or a package you type yourself.
-- **Style:** icon shape and size, labels, dock, drawer opacity, blur and light/dark. Each setting can be left unset so the user's own choice is kept.
-- **Clock & fonts:** layout, font, weight, size, color, alignment, time format and animation, plus TTF/OTF clock and label fonts.
-- **Wallpapers:** multiple wallpapers with auto-generated thumbnails, plus a gallery preview captured from the live phone preview.
-- **Live preview** of the home screen and app drawer, **undo/redo**, and validation against the launcher's real import rules before export.
+<p align="center">
+  <strong>A dedicated workspace for creating beautiful Android launcher themes.</strong>
+  <br />
+  Create, customize, preview, validate, and export <code>.hztheme</code> packages with ease.
+</p>
 
-## Setup
-
-The repository holds the Dart code and a few platform files. Generate the rest of the platform folders once:
-
-```bash
-cd horizon_theme_studio
-flutter create --org com.horizon --project-name horizon_theme_studio --platforms=android,macos,windows,linux .
-flutter pub get
-flutter analyze
-flutter test
-```
-
-`flutter create .` only adds missing files. It keeps the customised ones:
-
-| File | Why it's customised |
-| --- | --- |
-| `android/app/src/main/AndroidManifest.xml` | `<queries>` for launchable apps, so the studio can list installed apps without `QUERY_ALL_PACKAGES` |
-| `android/app/src/main/kotlin/com/horizon/horizon_theme_studio/MainActivity.kt` | `installed_apps` method channel (labels, packages, icons) |
-| `macos/Runner/DebugProfile.entitlements`, `Release.entitlements` | user-selected file read/write for open/save dialogs and drag and drop |
-
-Run it:
-
-```bash
-flutter run -d macos     # or windows, linux, or an Android device
-```
-
-Linux needs `zenity` (or `kdialog`) for file dialogs.
-
-## Keyboard shortcuts (desktop)
-
-| | macOS | Windows / Linux |
-| --- | --- | --- |
-| New / Open / Save | ⌘N / ⌘O / ⌘S | Ctrl+N / Ctrl+O / Ctrl+S |
-| Undo / Redo | ⌘Z / ⇧⌘Z | Ctrl+Z / Ctrl+Y |
-
-## Icon file names for folder import
-
-| File name | Becomes |
-| --- | --- |
-| `com.whatsapp.png`, `com_whatsapp.png` | `com.whatsapp` |
-| `com.example.app__com.example.app.Main.png` | `com.example.app/com.example.app.Main` |
-| `WhatsApp.png`, `whats-app.png` | the app whose label matches (if only one does) |
-| `whatsapp.png` | the app whose package ends in `.whatsapp` (if only one does) |
-
-Unmatched files are listed in the review dialog so you can pick the app.
-
-## Structure
-
-Feature-first, with domain / data / presentation layers and Riverpod 3:
-
-```
-lib/
-├── core/            files, images, theme, shared widgets
-└── features/
-    ├── theme/       .hztheme format, validation, document state, editor screens, preview
-    ├── catalog/     built-in app catalog + installed apps channel
-    └── icons/       icon grid, filename matching, icon pack APK reader, generator
-```
-
-The `.hztheme` writer follows `HorizonThemeManifest.kt` / `ThemeRepository.kt` from the launcher. It writes enum names the way kotlinx.serialization expects, leaves out unset style fields, deflates every zip entry (the launcher's `ZipInputStream` can't read stored entries that use data descriptors), and keeps within the launcher's limits: 3,000 icons, 24 wallpapers, 12 MB per file, 96 MB per pack.
-
-## Known limits
-
-- Icon packs whose icons are vector or adaptive XML drawables can't be imported as pictures; those entries are skipped and counted.
-- On Android, "folder of images" isn't offered (scoped storage); pick multiple images instead.
-
-
-## About Horizon Launcher
-
-[Horizon Launcher](https://github.com/AR-DevCraft/HorizonLauncher) is an Android launcher project focused on bringing a modern, customizable, and refined home screen experience to Android devices.
-
-Inspired by the flexibility of Android AOSP and the visual language of modern mobile interfaces, Horizon Launcher aims to offer a clean and customizable launcher experience.
-
-Horizon Theme Studio extends that customization by providing a dedicated desktop environment for theme creators.
+<p align="center">
+  <a href="https://github.com/ardevcraft">
+    <img src="https://img.shields.io/badge/GitHub-AR--DevCraft-181717?style=for-the-badge&logo=github" alt="GitHub" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-blue?style=for-the-badge" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Flutter-Powered-02569B?style=for-the-badge&logo=flutter" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Status-Open%20Source-success?style=for-the-badge" alt="Open Source" />
+</p>
 
 ---
 
-## Why Horizon Theme Studio?
+## Overview
 
 Creating Android launcher themes shouldn't require manually editing JSON files, organizing hundreds of icon assets, or running command-line scripts.
 
-Horizon Theme Studio brings the essential theme creation workflow into one graphical interface.
+**Horizon Theme Studio** brings the entire theme creation workflow into a graphical application. It provides theme creators with tools to manage icons, customize launcher appearance, configure clocks, organize assets, preview their work, and export ready-to-use `.hztheme` packages.
 
-Whether you're creating a personal icon theme or preparing a complete theme package for distribution, the application helps simplify the process.
+Whether you're building a personal icon theme or preparing a complete theme package for distribution, Horizon Theme Studio makes the process more accessible.
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/studio_1.png" alt="Horizon Theme Studio - Theme editor interface" width="100%" />
+  <br />
+  <em>Theme editor — manage and customize your theme.</em>
+</p>
+
+<p align="center">
+  <img src="assets/studio_2.png" alt="Horizon Theme Studio - Theme customization interface" width="100%" />
+  <br />
+  <em>Customization workspace — configure your launcher experience.</em>
+</p>
+
+---
 
 ## Features
 
-### Theme Management
+### 🎨 Theme Management
 - Create new Horizon Launcher themes.
 - Import existing `.hztheme` packages.
-- Edit theme metadata and descriptions.
-- Configure theme identifiers, authors, and versions.
-- Save theme projects for future editing.
+- Edit theme metadata, author, and description.
+- Save projects and continue editing later.
+- Validate themes before exporting.
 
-### Icon Management
-- Map Android package names to custom icons.
-- Support icon names and individual image file paths.
-- Configure multiple icon directories.
-- Include Horizon Launcher's built-in application icon fallback mapping.
-- Manage custom application icon mappings.
+### 🧩 Advanced Icon Management
+- Map Android application package names to custom icons.
+- Import folders containing icon artwork.
+- Automatically match images using filenames.
+- Import compatible Android icon pack APKs using Nova/ADW/Apex `appfilter.xml`.
+- Generate icons using shapes, gradients, and glyphs.
+- Browse a built-in catalog of approximately 230 popular and system applications.
+- Discover installed applications on supported Android devices.
+- Review unmatched icon files and assign them manually.
 
-### Appearance Customization
+### 🖌️ Launcher Appearance
 - Configure application icon shapes.
 - Adjust icon sizes.
 - Customize application labels.
 - Configure dock backgrounds.
 - Enable or disable home screen and app drawer blur.
-- Adjust blur radius and drawer opacity.
+- Adjust drawer opacity and blur radius.
 - Configure themed icon behavior.
+- Support light and dark appearance settings.
+- Leave individual settings unset to preserve the launcher's existing user preferences.
 
-### Clock Customization
+### 🕒 Clock Customization
 - Multiple clock layouts.
-- Clock font selection.
-- Custom clock font support.
+- Clock font selection and custom font support.
 - Font weight and scaling.
-- Clock alignment.
-- Clock color customization.
+- Clock alignment and color.
 - Clock animations.
 - Date and seconds visibility.
 - Clock shadow and accent settings.
+- Support for custom TTF and OTF fonts.
 
-### Asset Management
+### 🖼️ Asset Management
+- Multiple wallpaper assets.
+- Automatically generated wallpaper thumbnails.
+- Gallery previews captured from the live phone preview.
 - Custom icon directories.
-- Custom clock fonts.
-- Wallpaper assets.
-- Additional files and license documentation.
+- Additional theme files and license documentation.
 
-### Theme Export
-- Build `.hztheme` packages.
-- Use the bundled Horizon theme-building engine.
-- Validate theme packages against the builder's supported format.
-- Export themes ready for importing into Horizon Launcher.
+### 👀 Live Preview & Editing
+- Preview the home screen and application drawer.
+- Undo and redo editing operations.
+- Validate themes against Horizon Launcher's import rules.
+- Review theme assets before export.
+
+### 📦 Theme Export
+- Build distributable `.hztheme` packages.
+- Use the bundled theme-building engine.
+- Validate package structure and supported fields.
+- Export themes ready for compatible Horizon Launcher installations.
 
 ---
 
 ## Supported Platforms
 
-| Platform | Support |
+| Platform | Availability |
 |---|---|
-| macOS | Desktop application target |
-| Windows | Desktop application target |
-| Linux | Potential future support |
+| macOS | Desktop |
+| Windows | Desktop |
+| Linux | Desktop |
+| Android | Supported device workflow |
 
-
----
-
-## Creating Your First Theme
-
-1. Open Horizon Theme Studio.
-2. Create a new theme project.
-3. Configure the theme name, author, version, and description.
-4. Add your icon directories.
-5. Map Android application package names to icon assets.
-6. Customize launcher appearance and clock settings.
-7. Add optional fonts, wallpaper, and license files.
-8. Save your project.
-9. Select **Build .hztheme** to export your theme.
-
-Your exported theme can then be imported into a compatible Horizon Launcher installation.
+The application is built with Flutter and uses platform-specific integrations where required.
 
 ---
 
-## Theme Package
+## Getting Started
 
-Horizon Launcher uses the `.hztheme` package extension for its theme distribution format.
+### Prerequisites
 
-A typical package contains:
+- Flutter SDK
+- Dart SDK compatible with the project's Flutter version
+- Git
+- Platform-specific development tools
+
+### Clone the repository
+
+```bash
+git clone https://github.com/ardevcraft/HorizonThemeStudio.git
+
+cd HorizonThemeStudio/horizon_theme_studio
+```
+
+### Generate platform files
+
+The repository includes the Dart application code and customized platform files. Generate any missing platform scaffolding with:
+
+```bash
+flutter create \
+  --org com.horizon \
+  --project-name horizon_theme_studio \
+  --platforms=android,macos,windows,linux .
+```
+
+This adds missing platform files while retaining existing customized files.
+
+### Install dependencies
+
+```bash
+flutter pub get
+```
+
+### Run the application
+
+```bash
+# macOS
+flutter run -d macos
+
+# Windows
+flutter run -d windows
+
+# Linux
+flutter run -d linux
+
+# Android device
+flutter run -d android
+```
+
+### Verify the project
+
+```bash
+flutter analyze
+flutter test
+```
+
+**Linux note:** File dialogs require `zenity` or `kdialog`.
+
+---
+
+## Platform Integrations
+
+Some platform files contain custom functionality and should be preserved when regenerating platform scaffolding.
+
+| File | Purpose |
+|---|---|
+| `android/app/src/main/AndroidManifest.xml` | Package visibility queries for launchable applications |
+| `android/app/src/main/kotlin/com/horizon/horizon_theme_studio/MainActivity.kt` | `installed_apps` platform channel for installed app labels, packages, and icons |
+| `macos/Runner/DebugProfile.entitlements` | User-selected file access |
+| `macos/Runner/Release.entitlements` | User-selected file access |
+
+---
+
+## Keyboard Shortcuts
+
+| Action | macOS | Windows / Linux |
+|---|---|---|
+| New | `⌘ + N` | `Ctrl + N` |
+| Open | `⌘ + O` | `Ctrl + O` |
+| Save | `⌘ + S` | `Ctrl + S` |
+| Undo | `⌘ + Z` | `Ctrl + Z` |
+| Redo | `⇧ + ⌘ + Z` | `Ctrl + Y` |
+
+---
+
+## Icon Folder Import
+
+Horizon Theme Studio supports automatic icon matching using image filenames.
+
+| Filename | Matching behavior |
+|---|---|
+| `com.whatsapp.png` | Matches package `com.whatsapp` |
+| `com_whatsapp.png` | Matches package `com.whatsapp` |
+| `com.example.app__com.example.app.Main.png` | Matches package/activity |
+| `WhatsApp.png` | Matches an application label when unambiguous |
+| `whats-app.png` | Matches an application label when unambiguous |
+| `whatsapp.png` | Matches a package ending in `.whatsapp` when unambiguous |
+
+Unmatched files are presented in a review dialog so you can assign them manually.
+
+**Android limitation:** Folder-based image import is unavailable on Android due to scoped storage restrictions. Select multiple images instead.
+
+---
+
+## Project Architecture
+
+Horizon Theme Studio follows a feature-first architecture with Domain, Data, and Presentation layers, using Riverpod 3 for state management.
+
+```text
+lib/
+├── core/
+│   ├── files/
+│   ├── images/
+│   ├── platform/
+│   ├── theme/
+│   └── widgets/
+│
+├── features/
+│   ├── catalog/
+│   │   ├── data/
+│   │   ├── domain/
+│   │   └── presentation/
+│   │
+│   ├── icons/
+│   │   ├── data/
+│   │   ├── domain/
+│   │   └── presentation/
+│   │
+│   └── theme/
+│       ├── data/
+│       ├── domain/
+│       └── presentation/
+│
+├── app.dart
+└── main.dart
+```
+
+### Main components
+
+- **Core:** Shared file services, image utilities, platform information, theme system, and reusable widgets.
+- **Catalog:** Built-in application catalog and installed application discovery.
+- **Icons:** Icon management, filename matching, icon pack APK reading, and icon generation.
+- **Theme:** Theme package handling, validation, document state, editing, and live preview.
+
+---
+
+## The `.hztheme` Format
+
+Horizon Launcher uses the `.hztheme` extension for distributing theme packages.
+
+A typical theme package looks like this:
 
 ```text
 MyTheme.hztheme
@@ -186,36 +283,97 @@ MyTheme.hztheme
 │   ├── telegram.png
 │   ├── chrome.png
 │   └── ...
+│
 ├── fonts/
 │   └── Clock.ttf
+│
 ├── wallpaper.jpg
 ├── LICENSE
 └── README.txt
 ```
 
-The actual contents depend on the assets included in the theme.
+The actual package contents depend on the assets included in the theme.
+
+The theme writer follows the launcher's expected manifest and import conventions. It also handles ZIP compatibility, optional style fields, and package validation.
+
+Current launcher import limits:
+
+| Limit | Maximum |
+|---|---:|
+| Icons | 3,000 |
+| Wallpapers | 24 |
+| Individual file size | 12 MB |
+| Total package size | 96 MB |
 
 ---
 
-## License
+## Known Limitations
 
-The license for Horizon Theme Studio should be specified by the repository maintainers.
+- Icon pack entries using vector or adaptive XML drawables cannot be imported as regular pictures. Unsupported entries are skipped and counted.
+- Android does not provide folder-based image importing in this workflow; select multiple images instead.
+- Some platform features depend on operating-system permissions and integrations.
 
-Theme assets and third-party icon collections may have their own licenses. Always preserve the original attribution and licensing requirements when redistributing theme packages.
+---
+
+## About Horizon Launcher
+
+<p align="center">
+  <img src="assets/HorizonLauncher-icon.png" alt="Horizon Launcher icon" width="112" />
+</p>
+
+**Horizon Launcher** is an Android launcher project focused on delivering a modern, customizable, and refined home screen experience.
+
+Inspired by Android AOSP and modern mobile interface design, it aims to bring flexibility and personalization to Android devices.
+
+Horizon Theme Studio is a companion tool that gives theme creators a dedicated environment to build and customize themes for compatible Horizon Launcher versions.
+
+**Important:** Horizon Launcher is a separate proprietary project. Its source code is not included in this repository and is not part of the Horizon Theme Studio open-source release.
 
 ---
 
 ## Part of the Horizon Ecosystem
 
-Horizon Theme Studio is developed as part of the Horizon Launcher ecosystem.
+| Project | Purpose |
+|---|---|
+| Horizon Launcher | Android home screen and launcher experience |
+| Horizon Theme Studio | Open-source theme creation and editing toolkit |
 
 **Horizon Launcher — Customize your Android experience.**
 
 **Horizon Theme Studio — Create your own experience.**
 
-- Android Launcher: [Horizon Launcher](https://github.com/AR-DevCraft/HorizonLauncher)
-- Desktop Theme Editor: Horizon Theme Studio
+Explore more projects from **AR-DevCraft**:
+
+[GitHub Profile](https://github.com/ardevcraft)
 
 ---
 
-*Made for the Horizon Launcher community.*
+## Contributing
+
+Contributions, bug reports, feature suggestions, and improvements are welcome!
+
+If you'd like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run `flutter analyze` and `flutter test`.
+5. Submit a pull request with a clear description.
+
+For bugs and feature requests, please open an issue in the repository.
+
+---
+
+## License
+
+The license for Horizon Theme Studio should be defined in the repository's `LICENSE` file.
+
+Third-party icon packs, wallpapers, fonts, and other theme assets may have their own licensing requirements. Preserve the original attribution and licensing conditions when redistributing them.
+
+---
+
+<p align="center">
+  <strong>Made for theme creators and the Horizon Launcher community.</strong>
+  <br />
+  <a href="https://github.com/ardevcraft">AR-DevCraft</a>
+</p>
