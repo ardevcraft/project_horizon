@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter/material.dart';
 
 /// Horizon Launcher — Design System
 abstract final class AppColors {
@@ -98,6 +97,8 @@ abstract final class AppTheme {
       onError: Colors.white,
       surface: surface,
       onSurface: foreground,
+      // Added: secondary text and icons (Material reads this slot).
+      onSurfaceVariant: muted,
       outline: border,
       outlineVariant: border,
       surfaceContainerLowest: background,
@@ -143,6 +144,7 @@ abstract final class AppTheme {
       canvasColor: background,
       fontFamily: 'Inter',
       textTheme: textTheme,
+      hintColor: muted,
 
       // Surfaces
       cardTheme: CardThemeData(

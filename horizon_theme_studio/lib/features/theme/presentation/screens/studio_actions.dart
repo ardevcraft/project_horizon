@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_service.dart';
@@ -92,7 +92,7 @@ class StudioActions {
         content: const Text('The current theme has changes that haven\'t been saved.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Discard')),
+          ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Discard')),
         ],
       ),
     );
@@ -119,7 +119,7 @@ class StudioActions {
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Save anyway')),
-          FilledButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.pop(context, false);
               onFix?.call(errors.first.section);

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -36,7 +36,10 @@ class ExportScreen extends ConsumerWidget {
       if (Navigator.of(context).canPop()) Navigator.of(context).pop();
     }
 
-    return PageBody(children: [
+    return PageBody(
+      title: 'Check & export',
+      subtitle: 'Checked against HorizonLauncher\'s import rules before you share the theme.',
+      children: [
       Card(
         color: errors.isEmpty ? scheme.primaryContainer : scheme.errorContainer,
         child: Padding(
@@ -71,7 +74,7 @@ class ExportScreen extends ConsumerWidget {
       ),
       Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: FilledButton.icon(
+        child: ElevatedButton.icon(
           onPressed: () => StudioActions(context, ref).save(onFix: goTo),
           icon: const Icon(Icons.ios_share),
           label: const Text('Export .hztheme'),
@@ -115,6 +118,7 @@ class ExportScreen extends ConsumerWidget {
           ),
         ],
       ),
-    ]);
+      ],
+    );
   }
 }

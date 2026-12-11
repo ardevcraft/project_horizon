@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,13 +36,17 @@ class WallpapersScreen extends ConsumerWidget {
       messenger.showSnackBar(SnackBar(content: Text('Added $added wallpaper${added == 1 ? '' : 's'}')));
     }
 
-    return PageBody(maxWidth: 980, children: [
+    return PageBody(
+      maxWidth: 980,
+      title: 'Wallpapers',
+      subtitle: 'Wallpapers to ship with the theme, and the picture shown in the theme gallery.',
+      children: [
       SectionCard(
         title: 'Wallpapers',
         subtitle: isDesktop
             ? 'The first one is applied when the theme is installed. Drop images here to add more.'
             : 'The first one is applied when the theme is installed.',
-        trailing: FilledButton.tonalIcon(
+        trailing: OutlinedButton.icon(
           onPressed: wallpapers.length >= PackLimits.maxWallpapers ? null : add,
           icon: const Icon(Icons.add),
           label: const Text('Add'),
@@ -76,7 +80,8 @@ class WallpapersScreen extends ConsumerWidget {
         ],
       ),
       const _GalleryPreviewCard(),
-    ]);
+      ],
+    );
   }
 }
 
@@ -207,7 +212,7 @@ class _GalleryPreviewCardState extends ConsumerState<_GalleryPreviewCard> {
                   child: RepaintBoundary(key: _boundary, child: const PhonePreview()),
                 ),
                 const SizedBox(height: Gap.s),
-                FilledButton.icon(
+                ElevatedButton.icon(
                   onPressed: _capturing ? null : _capture,
                   icon: const Icon(Icons.camera_alt_outlined),
                   label: const Text('Use as preview'),

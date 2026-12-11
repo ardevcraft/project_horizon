@@ -1,20 +1,22 @@
 import 'dart:async';
-import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_service.dart';
 import '../../../../core/images/image_tools.dart';
+import '../../../../core/platform/background.dart';
 import '../../../catalog/domain/entities/app_entry.dart';
 import '../../../catalog/presentation/providers/catalog_providers.dart';
 import '../../../theme/domain/entities/theme_project.dart';
 import '../../../theme/domain/usecases/validate_theme.dart';
 import '../../../theme/presentation/providers/studio_document_notifier.dart';
 import '../../data/repositories/icon_pack_repository_impl.dart';
+import '../../domain/entities/icon_pack.dart';
 import '../../domain/repositories/icon_pack_repository.dart';
 import '../../domain/usecases/match_icon_files.dart';
+import '../widgets/add_package_icon_dialog.dart';
 import '../widgets/icon_generator_dialog.dart';
 import '../widgets/icon_pack_dialog.dart';
 import '../widgets/icon_renderer.dart';
@@ -22,7 +24,8 @@ import '../widgets/match_review_dialog.dart';
 
 final iconPackRepositoryProvider = Provider<IconPackRepository>((ref) => const IconPackRepositoryImpl());
 
-const iconImageExtensions = ['png', 'webp', 'jpg', 'jpeg'];
+/// Icon artwork the studio accepts. SVG is rendered to PNG on import.
+const iconImageExtensions = ['png', 'webp', 'jpg', 'jpeg', 'svg'];
 
 /// The multi-step icon imports (match → review → process → apply), shared by
 /// the Icons screen and window-level drag and drop.
@@ -89,6 +92,29 @@ class IconImportFlows {
     ));
   }
 
+  /// Sets [file] as the icon for [key] (a file dropped onto a tile).
+  Future<void> assignFile(String key, PickedFile file) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final doc = _doc;
+    final label = ref.read(allAppsProvider).where((a) => a.key == key).firstOrNull?.label ?? key;
+    final asset = await prepareIconAsset(file.name, file.bytes);
+    if (asset == null) {
+      messenger.showSnackBar(SnackBar(content: Text('${file.name} couldn\'t be read as an image.')));
+      return;
+    }
+    doc.setIcons({key: asset});
+    messenger.showSnackBar(SnackBar(content: Text('Icon set for $label')));
+  }
+
+  /// Opens "Add a package icon": any package name plus an image.
+  Future<void> addPackageIcon() async {
+    final result = await showAddPackageIconDialog(context);
+    if (result == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    _doc.setIcons({result.$1: result.$2});
+    messenger.showSnackBar(SnackBar(content: Text('Added an icon for ${result.$1}')));
+  }
+
   /// Assigns one picked image to one app.
   Future<void> replaceIcon(AppEntry app) async {
     final files = await ref.read(fileServiceProvider).pick(extensions: iconImageExtensions, title: 'Icon for ${app.label}');
@@ -128,9 +154,8 @@ class IconImportFlows {
         ]),
       ),
     ));
-    final bytes = file.bytes;
     try {
-      final pack = await Isolate.run(() => repo.readApk(bytes)).whenComplete(() => navigator.pop());
+      final pack = await runInBackground(_readIconPack, (repo, file.bytes)).whenComplete(() => navigator.pop());
       if (!context.mounted) return;
 
       final known = {for (final a in apps) a.packageName};
@@ -180,11 +205,14 @@ class IconImportFlows {
   }
 }
 
+IconPackContents _readIconPack((IconPackRepository, Uint8List) a) => a.$1.readApk(a.$2);
+
 /// Keeps reasonable artwork as-is and scales down huge images.
 Future<ThemeAsset?> prepareIconAsset(String fileName, Uint8List bytes) async {
-  final asset = ThemeAsset.fromFile(fileName, bytes);
-  if (asset == null || !asset.isImage) return null;
-  final prepared = await ImageTools.prepareIcon(asset.bytes, asset.extension);
+  final dot = fileName.lastIndexOf('.');
+  final ext = dot < 0 ? '' : fileName.substring(dot + 1).toLowerCase();
+  if (ext != 'svg' && !ThemeAsset.imageExtensions.contains(ext)) return null;
+  final prepared = await ImageTools.prepareIcon(bytes, ext);
   if (prepared == null) return null;
   return ThemeAsset(bytes: prepared.$1, extension: prepared.$2);
 }

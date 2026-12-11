@@ -1,10 +1,12 @@
 import 'dart:io';
 
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/files/drop_router.dart';
 import '../../../../core/files/file_service.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../icons/presentation/providers/icon_import_flows.dart';
 import '../../data/dtos/theme_manifest_dto.dart';
 import '../../domain/entities/theme_project.dart';
@@ -33,8 +35,26 @@ class _StudioDropZoneState extends ConsumerState<StudioDropZone> {
     ThemeManifestDto.extension, 'zip', 'apk', 'ttf', 'otf', ...iconImageExtensions, //
   ];
 
-  Future<void> _handle(DropDoneDetails details) async {
+  /// Highlights the icon tile under the pointer while dragging.
+  void _track(Offset globalPosition) {
+    final router = ref.read(dropRouterProvider);
+    final onIcons = ref.read(studioSectionProvider) == StudioSection.icons;
+    ref.read(dropHoverProvider.notifier).hover(
+          router.overrideHandler == null && onIcons ? router.keyAt(globalPosition) : null,
+        );
+  }
+
+  void _endDrag() {
     setState(() => _hovering = false);
+    ref.read(dropHoverProvider.notifier).hover(null);
+  }
+
+  Future<void> _handle(DropDoneDetails details) async {
+    final router = ref.read(dropRouterProvider);
+    final tileKey = ref.read(studioSectionProvider) == StudioSection.icons
+        ? router.keyAt(details.globalPosition)
+        : null;
+    _endDrag();
     final files = <PickedFile>[];
     final service = ref.read(fileServiceProvider);
     for (final item in details.files) {
@@ -45,6 +65,13 @@ class _StudioDropZoneState extends ConsumerState<StudioDropZone> {
       }
     }
     if (files.isEmpty || !mounted) return;
+
+    // An open dialog that accepts files (e.g. "Add a package icon") gets them.
+    final override = router.overrideHandler;
+    if (override != null) {
+      await override(files);
+      return;
+    }
 
     final themes = files.where((f) => {ThemeManifestDto.extension, 'zip'}.contains(_ext(f.name))).toList();
     if (themes.isNotEmpty) {
@@ -69,6 +96,11 @@ class _StudioDropZoneState extends ConsumerState<StudioDropZone> {
       final messenger = ScaffoldMessenger.of(context);
       final added = await addWallpaperFiles(ref.read(studioDocumentProvider.notifier), images);
       messenger.showSnackBar(SnackBar(content: Text('Added $added wallpaper${added == 1 ? '' : 's'}')));
+      return;
+    }
+    // One image dropped onto a tile: that app's icon, no matching needed.
+    if (tileKey != null && images.length == 1) {
+      await IconImportFlows(context, ref).assignFile(tileKey, images.single);
       return;
     }
     ref.read(studioSectionProvider.notifier).show(StudioSection.icons);
@@ -106,30 +138,41 @@ class _StudioDropZoneState extends ConsumerState<StudioDropZone> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final hoveredTile = ref.watch(dropHoverProvider);
     return DropTarget(
-      onDragEntered: (_) => setState(() => _hovering = true),
-      onDragExited: (_) => setState(() => _hovering = false),
+      onDragEntered: (d) {
+        setState(() => _hovering = true);
+        _track(d.globalPosition);
+      },
+      onDragUpdated: (d) => _track(d.globalPosition),
+      onDragExited: (_) => _endDrag(),
       onDragDone: _handle,
       child: Stack(
         children: [
           widget.child,
-          if (_hovering)
+          if (_hovering && ref.read(dropRouterProvider).overrideHandler == null)
             Positioned.fill(
               child: IgnorePointer(
                 child: Container(
-                  margin: const EdgeInsets.all(12),
+                  margin: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: scheme.primary.withValues(alpha: 0.08),
                     border: Border.all(color: scheme.primary, width: 2),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                   ),
-                  alignment: Alignment.center,
-                  child: Card(
+                  alignment: Alignment.bottomCenter,
+                  padding: const EdgeInsets.only(bottom: Gap.xxxl),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: scheme.inverseSurface,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                    ),
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.symmetric(horizontal: Gap.xl, vertical: Gap.lg),
                       child: Text(
-                        'Drop icons, a folder, an icon pack APK, fonts or a .hztheme',
-                        style: Theme.of(context).textTheme.titleMedium,
+                        hoveredTile != null
+                            ? 'Drop to set this app\'s icon'
+                            : 'Drop icons (PNG, WebP, JPEG, SVG), a folder, an icon pack APK, fonts or a .hztheme',
+                        style: TextStyle(color: scheme.onInverseSurface, fontSize: 13, fontWeight: FontWeight.w500),
                       ),
                     ),
                   ),

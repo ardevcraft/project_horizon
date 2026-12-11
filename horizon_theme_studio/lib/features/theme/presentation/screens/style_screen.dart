@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/section_card.dart';
@@ -16,7 +16,10 @@ class StyleScreen extends ConsumerWidget {
     final doc = ref.read(studioDocumentProvider.notifier);
     void set(StyleConfig Function(StyleConfig) change, {String? drag}) => doc.updateStyle(change, coalesceKey: drag);
 
-    return PageBody(children: [
+    return PageBody(
+      title: 'Style',
+      subtitle: 'Each setting is optional. Leave one off and users keep their own choice.',
+      children: [
       SectionCard(
         title: 'Icons',
         children: [
@@ -146,7 +149,8 @@ class StyleScreen extends ConsumerWidget {
           ),
         ],
       ),
-    ]);
+      ],
+    );
   }
 }
 

@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'page_header.dart';
 
 /// A titled card that groups related settings.
 class SectionCard extends StatelessWidget {
@@ -17,21 +18,23 @@ class SectionCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: Gap.m),
+        padding: const EdgeInsets.symmetric(vertical: Gap.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(Gap.l, 0, Gap.m, Gap.s),
+              padding: const EdgeInsetsDirectional.fromSTEB(Gap.xl, Gap.xs, Gap.lg, Gap.md),
               child: Row(
                 children: [
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: text.titleMedium),
-                        if (subtitle != null)
+                        Text(title, style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 2),
                           Text(subtitle!, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                        ],
                       ],
                     ),
                   ),
@@ -47,26 +50,41 @@ class SectionCard extends StatelessWidget {
   }
 }
 
-/// Scrollable page body with a readable max width.
+/// Scrollable page with a header and a readable max width.
 class PageBody extends StatelessWidget {
-  const PageBody({super.key, required this.children, this.maxWidth = 760});
+  const PageBody({
+    super.key,
+    required this.children,
+    this.title,
+    this.subtitle,
+    this.actions = const [],
+    this.maxWidth = 820,
+  });
 
+  final String? title;
+  final String? subtitle;
+  final List<Widget> actions;
   final List<Widget> children;
   final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
+    Widget constrained(Widget child) => Align(
+          alignment: AlignmentDirectional.topStart,
+          child: ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth + Gap.xxxl * 2), child: child),
+        );
     return ListView(
-      padding: const EdgeInsets.all(Gap.l),
+      padding: const EdgeInsets.only(bottom: Gap.xxxl),
       children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidth),
+        if (title != null) constrained(PageHeader(title: title!, subtitle: subtitle, trailing: actions)),
+        constrained(
+          Padding(
+            padding: EdgeInsets.fromLTRB(Gap.xxxl, title == null ? Gap.xxxl : 0, Gap.xxxl, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (i, c) in children.indexed) ...[
-                  if (i > 0) const SizedBox(height: Gap.l),
+                  if (i > 0) const SizedBox(height: Gap.xl),
                   c,
                 ],
               ],

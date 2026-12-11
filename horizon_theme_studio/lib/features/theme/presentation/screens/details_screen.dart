@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -16,7 +16,10 @@ class DetailsScreen extends ConsumerWidget {
     final doc = ref.read(studioDocumentProvider.notifier);
     final scheme = Theme.of(context).colorScheme;
 
-    return PageBody(children: [
+    return PageBody(
+      title: 'Details',
+      subtitle: 'Name, author and id shown in the launcher\'s theme gallery.',
+      children: [
       SectionCard(
         title: 'Theme',
         subtitle: 'Shown in the launcher\'s theme gallery.',
@@ -117,7 +120,8 @@ class DetailsScreen extends ConsumerWidget {
           ),
         ],
       ),
-    ]);
+      ],
+    );
   }
 }
 

@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/files/file_service.dart';
+import '../../../../core/widgets/file_thumb.dart';
 import '../../../catalog/domain/entities/app_entry.dart';
 import '../../../catalog/presentation/widgets/app_picker_dialog.dart';
 import '../../domain/usecases/match_icon_files.dart';
@@ -92,15 +93,7 @@ class _MatchReviewDialogState extends State<_MatchReviewDialog> {
                   final file = widget.files[i];
                   final exists = m.key != null && widget.existingKeys.contains(m.key);
                   return ListTile(
-                    leading: SizedBox.square(
-                      dimension: 40,
-                      child: Image.memory(
-                        file.bytes,
-                        cacheWidth: 96,
-                        gaplessPlayback: true,
-                        errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
-                      ),
-                    ),
+                    leading: FileThumb(name: file.name, bytes: file.bytes),
                     title: Text(file.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                     subtitle: Text(
                       m.isMatched ? '${m.label} · ${m.key}${exists ? ' · has an icon' : ''}' : 'Not matched: skipped',
@@ -134,7 +127,7 @@ class _MatchReviewDialogState extends State<_MatchReviewDialog> {
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(
+        ElevatedButton(
           onPressed: matched == 0
               ? null
               : () => Navigator.pop(context, MatchReviewResult(_matches, replaceExisting: _replace)),

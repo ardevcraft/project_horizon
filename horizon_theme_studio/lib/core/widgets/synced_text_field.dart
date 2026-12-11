@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// A text field that follows an external value (so undo/redo and opening a
 /// file update it) while reporting every edit.

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -161,7 +161,7 @@ class _KeyDialogState extends State<_KeyDialog> {
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: valid ? () => Navigator.pop(context, value) : null, child: const Text('Save')),
+        ElevatedButton(onPressed: valid ? () => Navigator.pop(context, value) : null, child: const Text('Save')),
       ],
     );
   }

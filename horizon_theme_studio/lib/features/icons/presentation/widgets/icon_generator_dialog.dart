@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/color_swatch_picker.dart';
 import '../../../theme/domain/entities/style_config.dart';
@@ -168,7 +168,7 @@ class _GeneratorDialogState extends State<_GeneratorDialog> {
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(context, _style), child: Text(widget.actionLabel)),
+        ElevatedButton(onPressed: () => Navigator.pop(context, _style), child: Text(widget.actionLabel)),
       ],
     );
   }

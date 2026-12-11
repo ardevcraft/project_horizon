@@ -23,7 +23,7 @@ class FileService {
   /// Lets the user pick files. [extensions] filters on desktop; Android's
   /// picker can't filter by unknown extensions (like `hztheme`), so there the
   /// result is filtered after picking instead.
-Future<List<PickedFile>> pick({
+  Future<List<PickedFile>> pick({
     required List<String> extensions,
     bool multiple = false,
     String? title,
@@ -57,7 +57,11 @@ Future<List<PickedFile>> pick({
     return readFolder(dir, extensions: extensions);
   }
 
-  Future<List<PickedFile>> readFolder(String dir, {required List<String> extensions, bool recursive = true}) async {
+  Future<List<PickedFile>> readFolder(
+    String dir, {
+    required List<String> extensions,
+    bool recursive = true,
+  }) async {
     final files = <PickedFile>[];
     await for (final entity in Directory(dir).list(recursive: recursive, followLinks: false)) {
       if (entity is! File) continue;
@@ -71,11 +75,7 @@ Future<List<PickedFile>> pick({
   /// Asks where to save and writes [bytes]. Returns where it went, or `null`
   /// when the user cancelled.
   Future<String?> save({required String fileName, required Uint8List bytes, String? title}) async {
-    final target = await FilePicker.saveFile(
-      dialogTitle: title,
-      fileName: fileName,
-      bytes: bytes,
-    );
+    final target = await FilePicker.saveFile(dialogTitle: title, fileName: fileName, bytes: bytes);
     if (target == null) return null;
     // Desktop dialogs only return a path; write the file ourselves.
     if (isDesktop) await File(target.path).writeAsBytes(bytes, flush: true);

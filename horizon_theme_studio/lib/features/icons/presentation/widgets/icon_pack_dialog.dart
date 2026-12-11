@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../../theme/domain/usecases/validate_theme.dart';
 import '../../domain/entities/icon_pack.dart';
@@ -100,7 +100,7 @@ class _IconPackDialogState extends State<_IconPackDialog> {
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        FilledButton(
+        ElevatedButton(
           onPressed: p.resolved == 0
               ? null
               : () => Navigator.pop(

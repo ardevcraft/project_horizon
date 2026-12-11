@@ -1,7 +1,9 @@
-import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/platform/background.dart';
+import '../../domain/repositories/theme_package_repository.dart';
 
 import '../../domain/entities/style_config.dart';
 import '../../domain/entities/theme_project.dart';
@@ -47,8 +49,7 @@ class StudioDocumentNotifier extends Notifier<StudioDocument> {
   /// Opens a pack off the UI thread. Throws `ThemeFormatException` if it
   /// can't be read; the current document is untouched in that case.
   Future<void> open(String fileName, Uint8List bytes) async {
-    final repo = ref.read(themePackageRepositoryProvider);
-    final project = await Isolate.run(() => repo.open(bytes));
+    final project = await runInBackground(_openPack, (ref.read(themePackageRepositoryProvider), bytes));
     if (!ref.mounted) return;
     _undo.clear();
     _redo.clear();
@@ -58,9 +59,7 @@ class StudioDocumentNotifier extends Notifier<StudioDocument> {
 
   /// Builds the `.hztheme` bytes off the UI thread.
   Future<Uint8List> pack() {
-    final repo = ref.read(themePackageRepositoryProvider);
-    final project = state.project;
-    return Isolate.run(() => repo.pack(project));
+    return runInBackground(_packProject, (ref.read(themePackageRepositoryProvider), state.project));
   }
 
   void markSaved(String fileName) {
@@ -205,6 +204,10 @@ class StudioDocumentNotifier extends Notifier<StudioDocument> {
     );
   }
 }
+
+// Top-level so the background isolate receives only the bytes / project.
+ThemeProject _openPack((ThemePackageRepository, Uint8List) a) => a.$1.open(a.$2);
+Uint8List _packProject((ThemePackageRepository, ThemeProject) a) => a.$1.pack(a.$2);
 
 final studioDocumentProvider =
     NotifierProvider<StudioDocumentNotifier, StudioDocument>(StudioDocumentNotifier.new);

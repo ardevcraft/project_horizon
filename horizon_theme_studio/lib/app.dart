@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/theme/presentation/screens/studio_screen.dart';
@@ -13,7 +13,6 @@ class HorizonThemeStudioApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.light,
       home: const StudioScreen(),
     );
   }

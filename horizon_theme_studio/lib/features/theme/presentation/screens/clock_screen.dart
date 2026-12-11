@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/files/file_service.dart';
@@ -25,7 +25,10 @@ class ClockScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     void edit(ClockStyle Function(ClockStyle) change, {String? drag}) => doc.updateClock(change, coalesceKey: drag);
 
-    return PageBody(children: [
+    return PageBody(
+      title: 'Clock & fonts',
+      subtitle: 'The home-screen clock widget and the fonts packed into the theme.',
+      children: [
       SectionCard(
         title: 'Clock widget',
         children: [
@@ -79,7 +82,8 @@ class ClockScreen extends ConsumerWidget {
             ),
         ],
       ),
-    ]);
+      ],
+    );
   }
 }
 
