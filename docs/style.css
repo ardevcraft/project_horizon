@@ -1,0 +1,161 @@
+/* Roboto Light is the face of Horizon's own clock. Apache License 2.0, see fonts/NOTICE.txt */
+@font-face { font-family: Roboto; font-weight: 300; font-display: swap; src: url(fonts/roboto-light.woff) format("woff"); }
+@font-face { font-family: Roboto; font-weight: 400; font-display: swap; src: url(fonts/roboto-regular.woff) format("woff"); }
+@font-face { font-family: Roboto; font-weight: 500; font-display: swap; src: url(fonts/roboto-medium.woff) format("woff"); }
+
+:root {
+  --ground: #f3f5f9;
+  --raised: #ffffff;
+  --ink: #17183b;
+  --soft: #54577a;
+  --line: #d8dce7;
+  --teal: #0a7189;
+  --night: #15123f;
+  color-scheme: light;
+}
+/* The sky decides whether text on it is light or dark. */
+body { --on-sky: #fff; --on-sky-soft: #e4e1f5; --button: #fff; --on-button: #17183b; --sky-y: 60%; }
+body[data-sky="dawn"] { --sky-y: 35%; }
+body[data-sky="dunes"] { --sky-y: 62%; }
+body[data-sky="mist"] { --sky-y: 62%; }
+body[data-sky="aurora"] { --sky-y: 26%; }
+body[data-sky="midnight"] { --sky-y: 30%; }
+body:is([data-sky="dawn"], [data-sky="dunes"], [data-sky="mist"]) { --on-sky: #17183b; --on-sky-soft: #33345a; --button: #17183b; --on-button: #fff; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 Roboto, system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid #2fb5d2; outline-offset: 3px; border-radius: 6px; }
+h1, h2 { font-weight: 300; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+h3 { font-weight: 500; font-size: 1.25rem; line-height: 1.3; }
+p { text-wrap: pretty; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; padding: .75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Sky */
+.hero { position: relative; isolation: isolate; overflow: hidden; color: var(--on-sky); padding-bottom: clamp(5.5rem, 10vw, 9rem); background: var(--night); transition: color .5s; }
+.sky { position: absolute; inset: 0; z-index: -1; }
+.sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 60%); transition: opacity .7s; }
+/* The ground: the same shallow arc that crosses the logo. */
+.hero::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -1px; height: clamp(2.5rem, 6vw, 5.5rem); background: var(--ground); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 500; font-size: 1.2rem; color: inherit; text-decoration: none; }
+.brand svg { width: 2.1rem; height: 1.6rem; }
+.bar nav { display: flex; gap: 1.75rem; }
+.bar nav a { color: inherit; text-decoration: none; padding-block: .4rem; }
+.bar nav a:hover { text-decoration: underline; }
+
+.intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-top: clamp(1rem, 3vw, 2.5rem); }
+h1 { font-size: clamp(2.8rem, 6.6vw, 5.4rem); line-height: 1.02; letter-spacing: -.035em; max-width: 10.5em; }
+.lede { font-size: 1.2rem; max-width: 33em; margin-top: 1.5rem; color: var(--on-sky-soft); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2.25rem; }
+.button { display: inline-block; padding: .95rem 1.7rem; border-radius: 999px; background: var(--button); color: var(--on-button); font-weight: 500; text-decoration: none; transition: transform .15s; }
+.button:active { transform: scale(.97); }
+.quiet { color: inherit; }
+.meta { margin-top: 1.25rem; font-size: .95rem; color: var(--on-sky-soft); }
+.meta + .meta { margin-top: .15rem; }
+
+.phone { width: 100%; max-width: 300px; padding: 8px; border-radius: 42px; background: #0b0b18; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 30px 60px -20px rgb(10 8 45 / .5); }
+.phone img { width: 100%; border-radius: 34px; }
+.stage { display: grid; justify-items: center; gap: 1.5rem; }
+.stage .phone { width: min(300px, 74vw, 36vh + 60px); min-width: 230px; }
+.picker { border: 0; padding: 0; display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; width: 300px; }
+.picker[hidden] { display: none; }
+.picker legend { width: 100%; text-align: center; padding: 0 0 .6rem; font-size: .95rem; }
+.picker label { position: relative; cursor: pointer; }
+.picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.picker img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgb(255 255 255 / .55), 0 0 0 2px rgb(20 18 60 / .25); }
+.picker input:checked + img { box-shadow: 0 0 0 3px var(--on-sky); }
+.picker input:focus-visible + img { outline: 3px solid #2fb5d2; outline-offset: 4px; }
+
+.tag { display: inline-block; font-size: .8rem; font-weight: 500; line-height: 1; padding: .35em .65em; border-radius: 99px; background: #d5eef4; color: #075e72; white-space: nowrap; vertical-align: .1em; }
+
+/* Overlaps the hero by a hair so no seam shows under the arc. */
+main { position: relative; background: var(--ground); margin-top: -2px; }
+
+/* Modes */
+.modes { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(3.5rem, 7vw, 6rem) clamp(5rem, 10vw, 8rem); }
+.modes-head { align-self: center; }
+.modes-head p { margin-top: 1.25rem; color: var(--soft); max-width: 24em; }
+.mode { display: grid; gap: 1.75rem; align-content: start; justify-items: center; }
+.mode > div:last-child { max-width: 300px; }
+.mode p { color: var(--soft); margin-top: .35rem; }
+.mode:last-child { margin-top: clamp(0rem, 6vw, 5rem); }
+
+/* Landscape */
+.turn { background: var(--night); color: #fff; padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+.turn p { margin-top: 1.25rem; max-width: 36em; color: #cfcdea; }
+.turn .phone.wide { max-width: none; margin-top: 3rem; padding: 10px; border-radius: clamp(20px, 4vw, 48px); }
+.turn .phone.wide img { border-radius: clamp(13px, 3.3vw, 39px); }
+
+/* Details */
+.details { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: clamp(2.5rem, 8vw, 7rem); padding-block: clamp(5rem, 10vw, 8.5rem); }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 2.5rem; margin-top: 2.75rem; }
+dt { font-weight: 500; font-size: 1.1rem; }
+dd { margin: .35rem 0 0; color: var(--soft); }
+
+/* Themes */
+.themes { background: var(--raised); padding-block: clamp(5rem, 10vw, 8rem); }
+.themes-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; align-items: end; }
+.themes-head p, .studio p { color: var(--soft); }
+.shot { margin-top: 3rem; border-radius: 14px; width: 100%; }
+.studio { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin-top: 3rem; align-items: start; }
+.studio p { margin-top: .6rem; }
+.code { position: relative; background: var(--night); color: #eceafb; border-radius: 14px; min-width: 0; }
+pre { overflow-x: auto; padding: 1.4rem 1.5rem; font: .9rem/1.8 ui-monospace, Menlo, Consolas, monospace; }
+#copy { position: absolute; right: .7rem; bottom: .7rem; font: 500 .9rem Roboto, sans-serif; color: var(--night); background: #fff; border: 0; border-radius: 99px; padding: .5rem 1rem; cursor: pointer; }
+
+/* Privacy */
+.privacy { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(5rem, 10vw, 8.5rem); }
+.privacy p { margin-top: 1.25rem; color: var(--soft); }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: 500; font-size: 1.1rem; padding-bottom: .75rem; }
+th, td { text-align: left; vertical-align: top; padding: .85rem 0; border-top: 1px solid var(--line); }
+th { font-weight: 400; padding-right: 1.5rem; width: 42%; }
+td { color: var(--soft); }
+
+/* Install */
+.install { padding-bottom: clamp(5rem, 10vw, 8.5rem); --button: #17183b; --on-button: #fff; }
+ol { list-style: none; counter-reset: step; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
+li { counter-increment: step; }
+li::before { content: counter(step); display: block; font-weight: 300; font-size: 3.4rem; line-height: 1; letter-spacing: -.03em; color: var(--teal); margin-bottom: 1rem; }
+li p { color: var(--soft); margin-top: .35rem; }
+.install .quiet { color: var(--teal); }
+details { margin-top: 2rem; color: var(--soft); }
+summary { cursor: pointer; width: fit-content; }
+.hash { display: block; margin-top: .4rem; font: .9rem/1.6 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.5rem; font-size: .95rem; }
+footer .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem 3rem; align-items: center; }
+footer .brand svg { color: #1aa6c1; }
+footer p { color: var(--soft); max-width: 40em; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 900px) {
+  .intro { grid-template-columns: 1fr; }
+  /* Stacked, the picker sits on Dusk's orange glow. */
+  body[data-sky="dusk"] .picker { color: #17183b; --on-sky: #17183b; }
+  .modes { grid-template-columns: 1fr 1fr; }
+  .modes-head { grid-column: 1 / -1; }
+  .mode:last-child { margin-top: 0; }
+  .details, .themes-head, .studio, .privacy, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+  .details .phone { justify-self: center; order: 1; }
+}
+@media (max-width: 620px) {
+  .bar nav a:not(:last-child) { display: none; }
+  .modes { gap: 2rem 1rem; }
+  .modes .phone { padding: 5px; border-radius: 24px; }
+  .modes .phone img { border-radius: 19px; }
+  .modes h3 { font-size: 1.15rem; }
+  .mode p { font-size: 1rem; line-height: 1.5; }
+  dl, ol { grid-template-columns: 1fr; gap: 1.75rem; }
+  li { display: grid; grid-template-columns: 3rem 1fr; }
+  li::before { grid-row: span 2; }
+  th { width: 46%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

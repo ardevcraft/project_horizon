@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Launcher for Android</title>
+<meta name="description" content="A free Android launcher. Keep every app on your home screens, or tuck them into a drawer. No ads, no account, no internet permission.">
+<link rel="canonical" href="https://ardevcraft.github.io/project_horizon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Horizon Launcher for Android">
+<meta property="og:description" content="A free Android launcher with no ads, no account and no internet permission.">
+<meta property="og:url" content="https://ardevcraft.github.io/project_horizon/">
+<meta property="og:image" content="https://ardevcraft.github.io/project_horizon/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1450">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/roboto-light.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/roboto-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/home-dusk.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-sky="dusk">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 512 392">
+    <mask id="cut"><rect width="512" height="392" fill="#fff"/><path d="M189 0h28v392h-28zM295 0h28v392h-28z"/><path d="M15 255Q256 120 497 255Q256 180 15 255Z"/></mask>
+    <circle cx="256" cy="185" r="185" fill="currentColor" mask="url(#cut)"/>
+    <path fill="currentColor" d="M15 256 76 228 79 238ZM497 256 436 228 433 238Z"/>
+  </symbol>
+</svg>
+
+<div class="hero">
+  <div class="sky" id="sky" aria-hidden="true"><img src="img/sky-dusk.webp" alt=""></div>
+
+  <header class="bar wrap">
+    <a class="brand" href="./"><svg aria-hidden="true"><use href="#mark"/></svg>Horizon</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#themes">Themes</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/ardevcraft/project_horizon">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="intro wrap">
+    <div class="pitch">
+      <h1>A home screen with nothing in the way</h1>
+      <p class="lede">Horizon is a free launcher for Android. Keep every app on your home screens, or tuck them into a drawer. There are no ads, and it has no way to go online.</p>
+      <div class="actions">
+        <a class="button" data-download href="https://github.com/ardevcraft/project_horizon/releases/latest">Download for Android</a>
+        <a class="quiet" href="https://github.com/ardevcraft/project_horizon/releases">All releases</a>
+      </div>
+      <!-- Script below replaces the version details with the latest GitHub release. -->
+      <p class="meta">Version <span data-version>1.2.2</span>, <span data-size>1.6 MB</span>. Works on Android 8.0 and newer.</p>
+      <p class="meta" data-until-1-3>Screenshots and items marked 1.3 show the next release.</p>
+    </div>
+
+    <figure class="stage">
+      <div class="phone"><img id="screen" src="img/home-dusk.webp" width="720" height="1616" alt="Horizon home screen with a large thin clock, sixteen apps and a dock, on the Dusk wallpaper"></div>
+      <fieldset class="picker" hidden>
+        <legend>Wallpaper: <span id="sky-name">Dusk</span></legend>
+        <label><input type="radio" name="sky" value="dusk" checked><img src="img/swatch-dusk.webp" alt="Dusk" width="72" height="160"></label>
+        <label><input type="radio" name="sky" value="dawn"><img src="img/swatch-dawn.webp" alt="Dawn" width="72" height="160"></label>
+        <label><input type="radio" name="sky" value="aurora"><img src="img/swatch-aurora.webp" alt="Aurora" width="72" height="160"></label>
+        <label><input type="radio" name="sky" value="dunes"><img src="img/swatch-dunes.webp" alt="Dunes" width="72" height="160"></label>
+        <label><input type="radio" name="sky" value="midnight"><img src="img/swatch-midnight.webp" alt="Midnight" width="72" height="160"></label>
+        <label><input type="radio" name="sky" value="mist"><img src="img/swatch-mist.webp" alt="Mist" width="72" height="160"></label>
+      </fieldset>
+    </figure>
+  </section>
+</div>
+
+<main id="main">
+  <section class="modes wrap" id="features">
+    <div class="modes-head">
+      <h2>Two ways to keep your apps</h2>
+      <p>Switch whenever you like in settings. Your layout stays as you left it.</p>
+    </div>
+    <article class="mode">
+      <div class="phone"><img src="img/home-dusk.webp" width="720" height="1616" loading="lazy" alt="Compact mode: every app sits on the home screen"></div>
+      <div>
+        <h3>Compact</h3>
+        <p>Every app lives on your home screens. New ones find a free spot by themselves. Swipe up to search.</p>
+      </div>
+    </article>
+    <article class="mode">
+      <div class="phone"><img src="img/rail.webp" width="720" height="1616" loading="lazy" alt="Extended mode: the app drawer, with the letter H enlarged on the scroll rail"></div>
+      <div>
+        <h3>Extended</h3>
+        <p>Home keeps your favorites and the rest wait in a drawer. Swipe up from anywhere, then slide along the letters to jump to an app.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="turn">
+    <div class="wrap">
+      <h2>Turn the phone and everything follows</h2>
+      <p>The dock moves to the side, the clock steps left and your icons keep their order. Prefer it upright? One switch keeps it that way. <span class="tag">New in 1.3</span></p>
+      <div class="phone wide"><img src="img/landscape.webp" width="1920" height="855" loading="lazy" alt="Horizon in landscape: clock on the left, apps in rows, dock along the right edge"></div>
+    </div>
+  </section>
+
+  <section class="details wrap">
+    <div class="phone"><img src="img/folder.webp" width="720" height="1616" loading="lazy" alt="An open folder called Media over a blurred home screen"></div>
+    <div>
+      <h2>The small things, looked after</h2>
+      <dl>
+        <div><dt>Folders that name themselves</dt><dd>Drop one app on another and the folder takes the name of what they share. Horizon can also sort a messy screen into folders, with undo.</dd></div>
+        <div><dt>Icons make room</dt><dd>Hold an app between two others and they slide apart. It lands where you aimed.</dd></div>
+        <div><dt>A clock worth looking at</dt><dd>Four layouts, any weight from hairline to heavy, and digits that fade as the minute turns.</dd></div>
+        <div><dt>Your icon packs</dt><dd>Works with packs made for Nova, ADW, Apex and GO. Change a single icon when one looks off.</dd></div>
+        <div><dt>Notification dots <span class="tag">New in 1.3</span></dt><dd>A small dot on apps and folders with something waiting. Off until you turn it on.</dd></div>
+        <div><dt>Glass dock and wallpaper blur <span class="tag">New in 1.3</span></dt><dd>Soften the wallpaper behind your icons, or let the dock bend it like glass on Android 13 and newer.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="themes" id="themes">
+    <div class="wrap">
+      <div class="themes-head">
+        <h2>Share the whole look as one file</h2>
+        <p>A Horizon theme holds icons, fonts, wallpapers, the clock and the style of the dock. Open one to try it, or export your own setup and send it to a friend.</p>
+      </div>
+      <img class="shot" src="img/studio.webp" width="1800" height="1021" loading="lazy" alt="Horizon Theme Studio: a grid of app icons in the middle and a live phone preview on the right">
+      <div class="studio">
+        <div>
+          <h3>Make your own in Theme Studio</h3>
+          <p>Theme Studio is a free app for macOS, Windows, Linux and Android. Drop in a folder of icons, match them to apps, watch the preview and export. You build it yourself with Flutter. The source is public, and bug reports and pull requests are welcome.</p>
+          <p><a href="https://github.com/ardevcraft/project_horizon#getting-started">Read the setup guide</a></p>
+        </div>
+        <div class="code">
+          <pre><code id="clone">git clone https://github.com/ardevcraft/project_horizon.git
+cd project_horizon/horizon_theme_studio
+flutter pub get
+flutter run</code></pre>
+          <button type="button" id="copy" hidden>Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy wrap" id="privacy">
+    <div>
+      <h2>It can’t go online</h2>
+      <p>Horizon doesn’t ask Android for internet access, so it can’t send your apps or habits to anyone. You can check this in the app’s permission list. If you use Android’s own backup, that may include your Horizon settings.</p>
+    </div>
+    <table>
+      <caption>What Horizon asks for</caption>
+      <tbody>
+        <tr><th scope="row">See installed apps</th><td>To show them. It’s a launcher.</td></tr>
+        <tr><th scope="row">Set wallpaper</th><td>When you pick one in Horizon.</td></tr>
+        <tr><th scope="row">Open notifications</th><td>For the swipe down gesture.</td></tr>
+        <tr><th scope="row">Request uninstall</th><td>Android still asks you to confirm.</td></tr>
+        <tr><th scope="row">Notification access</th><td>Optional, for notification dots.</td></tr>
+        <tr><th scope="row">Accessibility</th><td>Optional, to lock the screen with a gesture.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="install wrap" id="install">
+    <h2>Install it in a minute</h2>
+    <ol>
+      <li><h3>Download the APK</h3><p>Open this page on your phone and tap the button below.</p></li>
+      <li><h3>Allow the install</h3><p>Android asks once whether your browser may install apps. You can turn it off again afterwards.</p></li>
+      <li><h3>Make it your home app</h3><p>Open Horizon Settings and tap Set as default. To go back, choose your old launcher in Android’s settings.</p></li>
+    </ol>
+    <div class="actions">
+      <a class="button" data-download href="https://github.com/ardevcraft/project_horizon/releases/latest">Download for Android</a>
+      <a class="quiet" data-notes href="https://github.com/ardevcraft/project_horizon/releases/latest">Release notes</a>
+    </div>
+    <details>
+      <summary>Verify the download</summary>
+      <p>SHA-256 of version <span data-version>1.2.2</span>:</p>
+      <code class="hash" data-hash>217dc9b3360012fb1e779aa612ac51d3ba122d9164039216219653311d9d932a</code>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>Horizon</a>
+    <p>Made by AR. The launcher is free to use and its source is private. Theme Studio’s source is on GitHub. App names and icons belong to their owners.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/ardevcraft/project_horizon">GitHub</a>
+      <a href="https://github.com/ardevcraft/project_horizon/issues">Report a problem</a>
+      <a href="https://ko-fi.com/arrahman">Support on Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
