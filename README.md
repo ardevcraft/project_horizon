@@ -121,13 +121,6 @@ The application is built with Flutter and uses platform-specific integrations wh
 
 ## Getting Started
 
-### Prerequisites
-
-- Flutter SDK
-- Dart SDK compatible with the project's Flutter version
-- Git
-- Platform-specific development tools
-
 ### Clone the repository
 
 ```bash
